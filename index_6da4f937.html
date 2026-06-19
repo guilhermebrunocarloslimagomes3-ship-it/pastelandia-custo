@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastelândia - A melhor de Custódia e região!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sky:#FF7F00;--sky-light:#FFA500;--sky-dark:#CC5500;
+  --gold:#FFD700;--orange:#FF8C00;--red:#E74C3C;--crimson:#CC3300;
+  --brown:#8B4513;--brown-light:#A0522D;--brown-dark:#654321;
+  --green:#2ECC71;--cyan:#1ABC9C;--purple:#6B3FA0;
+  --bg:#1A1A2E;--card:#252542;--text:#FFF8DC;--dim:#B8B8D0;
+  --pixel:3px;
+  --font-pixel:'Press Start 2P',monospace;
+  --font-body:'VT323',monospace;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:
+    url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='p' width='60' height='60' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,215,0,0.12)'/%3E%3Ccircle cx='0' cy='0' r='1' fill='rgba(255,165,0,0.08)'/%3E%3Ccircle cx='60' cy='60' r='1' fill='rgba(255,165,0,0.08)'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='60' height='60' fill='url(%23p)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,
+      var(--sky) 0%,
+      var(--sky-light) 15%,
+      var(--sky-dark) 30%,
+      #B8450A 50%,
+      var(--brown-dark) 70%,
+      #1A1A2E 100%
+    );
+  background-attachment:scroll, scroll;
+  background-size:60px 60px, 100% 100%;
+  color:var(--text);overflow-x:hidden;line-height:1.6;
+  image-rendering:pixelated;-webkit-font-smoothing:none;
+  min-height:100vh;position:relative;
+}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit;border:none;outline:none;color:inherit}
+
+/* === CLOUDS === */
+.cloud{
+  position:fixed;background:var(--gold);opacity:.2;z-index:0;
+  width:80px;height:30px;
+  clip-path:polygon(10% 50%,0% 30%,10% 10%,30% 0%,50% 0%,70% 10%,90% 10%,100% 30%,90% 50%,70% 60%,30% 60%,10% 50%);
+  filter:blur(1px);
+}
+.cloud-1{top:5%;left:5%;animation:cloudFloat 30s linear infinite}
+.cloud-2{top:8%;right:10%;width:100px;height:40px;animation:cloudFloat 40s linear infinite reverse}
+.cloud-3{top:12%;left:40%;width:60px;height:25px;animation:cloudFloat 35s linear infinite}
+@keyframes cloudFloat{0%{transform:translateX(0)}100%{transform:translateX(100vw)}}
+
+/* === NAVBAR === */
+#navbar{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  background:linear-gradient(180deg,var(--brown-dark) 0%,var(--brown) 100%);
+  border-bottom:var(--pixel) solid var(--gold);
+  box-shadow:0 4px 0 #000,0 0 20px rgba(255,215,0,.3);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;display:flex;align-items:center;
+  justify-content:space-between;height:60px;padding:0 1rem;
+}
+.nav-logo{
+  font-family:'Press Start 2P',monospace;
+  font-size:.7rem;
+  font-weight:900;
+  color:var(--gold);
+  text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 0 10px var(--gold);
+  -webkit-text-stroke:1px #000;
+  display:flex;align-items:center;gap:.5rem;
+  letter-spacing:1px;
+}
+.nav-logo-icon{font-size:1.3rem;animation:float 2s ease-in-out infinite}
+.nav-links{display:flex;gap:1rem;align-items:center}
+.nav-links a{
+  font-family:var(--font-pixel);font-size:.4rem;color:var(--text);
+  padding:.4rem .7rem;transition:all .2s;
+}
+.nav-links a:hover{color:var(--gold);text-shadow:0 0 8px var(--gold)}
+.nav-cta{
+  font-family:var(--font-pixel);font-size:.35rem;
+  background:linear-gradient(180deg,var(--red) 0%,var(--crimson) 100%);
+  color:#fff;padding:.5rem .9rem;
+  border:var(--pixel) solid;border-color:#FF6B6B #8B0000 #8B0000 #FF6B6B;
+  box-shadow:0 3px 0 #000;transition:all .2s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 5px 0 #000,0 0 15px rgba(231,76,60,.4)}
+.hamburger{display:none;flex-direction:column;gap:4px;background:none;padding:.5rem}
+.hamburger span{display:block;width:22px;height:3px;background:var(--gold);transition:all .3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(6px,6px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(6px,-6px)}
+.mobile-menu{
+  display:none;position:fixed;top:60px;left:0;width:100%;
+  background:linear-gradient(180deg,var(--brown-dark) 0%,var(--brown) 100%);
+  border-bottom:var(--pixel) solid var(--gold);
+  padding:1.5rem;flex-direction:column;gap:1rem;align-items:center;z-index:999;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--font-pixel);font-size:.45rem;color:var(--text);padding:.6rem 1rem}
+
+/* === HERO === */
+#hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:5rem 1rem 8rem;
+  background:transparent;
+}
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255,215,0,.12) 0%, transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(255,140,0,.08) 0%, transparent 40%);
+  animation:heroGlow 6s ease-in-out infinite alternate;
+  z-index:1;pointer-events:none;
+}
+@keyframes heroGlow{
+  0%{opacity:.6;transform:scale(1)}
+  100%{opacity:1;transform:scale(1.05)}
+}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:800px;animation:slideUp .8s ease-out}
+
+/* Mascots removed */
+
+/* Logo container */
+.logo-container{position:relative;display:inline-block;margin-bottom:1.5rem}
+.logo-cookie{font-size:3rem;display:block;margin-bottom:.5rem;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 20px var(--gold))}
+.logo-title{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(2rem,7vw,4rem);
+  font-weight:900;
+  color:var(--gold);
+  line-height:1.2;
+  letter-spacing:2px;
+  text-shadow:
+    4px 4px 0 #000,
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000,
+    0 0 40px var(--gold),
+    0 0 80px var(--orange);
+  animation:rainbow 8s linear infinite;
+  -webkit-text-stroke:2px #000;
+}
+.logo-banner{
+  display:inline-block;font-family:var(--font-pixel);font-size:.5rem;
+  background:linear-gradient(180deg,var(--red) 0%,var(--crimson) 100%);
+  color:#fff;padding:.4rem 1.2rem;margin-top:.8rem;
+  border:var(--pixel) solid;border-color:#FF6B6B #8B0000 #8B0000 #FF6B6B;
+  box-shadow:0 3px 0 #000;
+}
+
+.hero-subtitle{
+  font-family:var(--font-pixel);font-size:clamp(.45rem,2vw,.7rem);
+  color:var(--text);margin:1.5rem 0 .5rem;
+  text-shadow:2px 2px 0 #000;
+}
+.hero-desc{font-size:1.1rem;color:var(--text);max-width:500px;margin:0 auto 2rem;text-shadow:1px 1px 0 rgba(0,0,0,.5)}
+.hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  font-family:var(--font-pixel);font-size:.45rem;
+  background:linear-gradient(180deg,var(--gold) 0%,var(--orange) 100%);
+  color:#000;padding:.9rem 1.8rem;text-transform:uppercase;
+  border:var(--pixel) solid;border-color:#FFE066 #B8860B #B8860B #FFE066;
+  box-shadow:0 4px 0 #000,0 0 20px rgba(255,215,0,.4),inset 0 1px 0 rgba(255,255,255,.3);transition:all .3s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 7px 0 #000,0 0 40px rgba(255,215,0,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #000}
+.btn-secondary{
+  font-family:var(--font-pixel);font-size:.45rem;
+  background:linear-gradient(180deg,var(--brown-light) 0%,var(--brown) 100%);
+  color:#fff;padding:.9rem 1.8rem;text-transform:uppercase;
+  border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;
+  box-shadow:0 4px 0 #000,inset 0 1px 0 rgba(255,255,255,.1);transition:all .3s;
+}
+.btn-secondary:hover{transform:translateY(-3px);box-shadow:0 7px 0 #000,0 0 20px rgba(160,82,45,.4)}
+
+/* Hero HUD */
+.hero-hud{display:flex;gap:2rem;justify-content:center;margin-top:2.5rem;flex-wrap:wrap}
+.hud-item{font-family:var(--font-pixel);font-size:.4rem;color:var(--text);text-align:center;text-shadow:1px 1px 0 #000}
+.hud-value{color:var(--gold);font-size:.65rem;display:block;margin-bottom:.2rem;text-shadow:0 0 10px var(--gold)}
+
+/* === DECORATIVE ELEMENTS === */
+.palm-tree{
+  position:absolute;bottom:15%;left:5%;z-index:1;
+  width:60px;height:200px;
+}
+.palm-trunk{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:12px;height:120px;
+  background:repeating-linear-gradient(0deg,var(--brown) 0px,var(--brown) 8px,var(--brown-dark) 8px,var(--brown-dark) 10px);
+  border:2px solid #000;
+}
+.palm-leaves{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:80px;height:80px;
+}
+.palm-leaf{
+  position:absolute;width:40px;height:15px;
+  background:var(--gold);border:2px solid #000;
+  border-radius:50% 50% 0 0;
+}
+.palm-leaf:nth-child(1){top:0;left:20px;transform:rotate(-30deg)}
+.palm-leaf:nth-child(2){top:5px;left:0;transform:rotate(-60deg)}
+.palm-leaf:nth-child(3){top:5px;right:0;transform:rotate(60deg)}
+.palm-leaf:nth-child(4){top:0;right:20px;transform:rotate(30deg)}
+.palm-leaf:nth-child(5){top:15px;left:10px;transform:rotate(-45deg)}
+.palm-leaf:nth-child(6){top:15px;right:10px;transform:rotate(45deg)}
+
+.ring{
+  position:absolute;z-index:1;
+  width:30px;height:30px;
+  border:6px solid var(--gold);
+  border-radius:50%;
+  box-shadow:0 0 15px var(--gold),inset 0 0 10px rgba(255,215,0,.5);
+  animation:ringFloat 2s ease-in-out infinite;
+}
+.ring-1{top:30%;right:10%;width:25px;height:25px;animation-delay:.5s}
+.ring-2{top:40%;right:15%;width:35px;height:35px}
+@keyframes ringFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(180deg)}}
+
+/* === PLATFORM (bottom) === */
+.platform{
+  position:fixed;bottom:0;left:0;width:100%;height:80px;z-index:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,140,0,.8) 0px,rgba(255,140,0,.8) 40px,rgba(139,69,19,.8) 40px,rgba(139,69,19,.8) 80px),
+    linear-gradient(180deg,rgba(255,140,0,.9) 0%,rgba(139,69,19,.9) 100%);
+  border-top:var(--pixel) solid var(--gold);
+  box-shadow:0 -4px 0 #000;
+}
+.grass{
+  position:absolute;top:-15px;left:0;width:100%;height:20px;
+  background:var(--gold);
+  clip-path:polygon(
+    0% 100%,2% 60%,4% 100%,6% 50%,8% 100%,10% 70%,12% 100%,14% 40%,16% 100%,18% 60%,20% 100%,22% 50%,24% 100%,26% 70%,28% 100%,30% 40%,32% 100%,34% 60%,36% 100%,38% 50%,40% 100%,42% 70%,44% 100%,46% 40%,48% 100%,50% 60%,52% 100%,54% 50%,56% 100%,58% 70%,60% 100%,62% 40%,64% 100%,66% 60%,68% 100%,70% 50%,72% 100%,74% 70%,76% 100%,78% 40%,80% 100%,82% 60%,84% 100%,86% 50%,88% 100%,90% 70%,92% 100%,94% 40%,96% 100%,98% 60%,100% 100%
+  );
+}
+
+/* === SECTIONS === */
+.section{
+  padding:4rem 1rem;position:relative;z-index:1;
+  background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(20,10,40,.45) 50%,rgba(0,0,0,.3) 100%);
+  backdrop-filter:blur(1px);
+  border-top:1px solid rgba(255,215,0,.08);
+  border-bottom:1px solid rgba(255,215,0,.08);
+}
+.section-header{text-align:center;margin-bottom:2rem}
+.section-tag{
+  font-family:var(--font-pixel);font-size:.35rem;color:var(--gold);
+  letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:.6rem;
+  text-shadow:0 0 8px var(--gold);
+}
+.section-title{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(.7rem,3vw,1.2rem);
+  font-weight:900;
+  color:var(--gold);
+  line-height:1.5;
+  text-shadow:3px 3px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 0 15px var(--gold);
+  -webkit-text-stroke:1px #000;
+  letter-spacing:1px;
+}
+
+/* === MENU === */
+#menu{background:rgba(0,0,0,.4)}
+.menu-tabs{display:flex;justify-content:center;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.menu-tab{
+  font-family:var(--font-pixel);font-size:.35rem;
+  background:var(--brown);color:var(--text);padding:.5rem 1rem;
+  border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;
+  box-shadow:0 3px 0 #000;transition:all .2s;
+}
+.menu-tab:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);box-shadow:0 5px 0 #000}
+.menu-tab.active{
+  background:linear-gradient(180deg,var(--red) 0%,var(--crimson) 100%);color:#fff;
+  border-color:#FF6B6B #8B0000 #8B0000 #FF6B6B;
+  box-shadow:0 3px 0 #000,0 0 10px rgba(231,76,60,.4);
+}
+.menu-grid{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.7rem;
+}
+.menu-card{
+  background:linear-gradient(180deg,rgba(139,69,19,.85) 0%,rgba(101,67,33,.9) 100%);
+  border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;
+  box-shadow:0 3px 0 #000,0 0 0 1px rgba(255,215,0,.05);
+  transition:all .3s cubic-bezier(.25,.46,.45,.94);
+  padding:.7rem .9rem;display:flex;flex-direction:column;gap:.25rem;
+  backdrop-filter:blur(4px);
+}
+.menu-card:hover{
+  transform:translateY(-4px) scale(1.02);
+  box-shadow:0 8px 0 #000,0 0 25px rgba(255,215,0,.25);
+  border-color:var(--gold);
+}
+.menu-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.4rem}
+.menu-card-name{
+  font-family:var(--font-pixel);font-size:.4rem;color:var(--gold);
+  text-shadow:1px 1px 0 #000;flex:1;
+}
+.menu-card-badge{
+  font-family:var(--font-pixel);font-size:.25rem;
+  background:linear-gradient(180deg,var(--red) 0%,var(--crimson) 100%);
+  color:#fff;padding:.15rem .4rem;
+  border:2px solid;border-color:#FF6B6B #8B0000 #8B0000 #FF6B6B;
+  box-shadow:0 2px 0 #000;white-space:nowrap;
+}
+.menu-card-desc{font-size:.95rem;color:var(--text);line-height:1.3;opacity:.9}
+.menu-card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:.2rem}
+.menu-card-price{
+  font-family:var(--font-pixel);font-size:.45rem;color:var(--green);
+  text-shadow:1px 1px 0 #000,0 0 6px var(--green);
+}
+.menu-card-xp{font-family:var(--font-pixel);font-size:.25rem;color:var(--cyan);text-shadow:0 0 4px var(--cyan)}
+.btn-add{
+  font-family:var(--font-pixel);font-size:.3rem;
+  background:linear-gradient(180deg,var(--green) 0%,#27AE60 100%);
+  color:#fff;padding:.35rem .7rem;
+  border:var(--pixel) solid;border-color:#58D68D #1E8449 #1E8449 #58D68D;
+  box-shadow:0 2px 0 #000;transition:all .2s;
+}
+.btn-add:hover{transform:translateY(-1px);box-shadow:0 3px 0 #000,0 0 10px rgba(46,204,113,.3)}
+
+/* === LOYALTY === */
+#loyalty{background:rgba(0,0,0,.5)}
+.loyalty-inner{max-width:900px;margin:0 auto}
+.loyalty-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.loyalty-form-card{
+  background:linear-gradient(180deg,rgba(139,69,19,.85) 0%,rgba(101,67,33,.9) 100%);
+  border:var(--pixel) solid;border-color:var(--cyan) #0E6655 #0E6655 var(--cyan);
+  box-shadow:0 4px 0 #000,0 0 20px rgba(26,188,156,.2);
+  padding:1.3rem;backdrop-filter:blur(4px);
+}
+.loyalty-form-card h3{
+  font-family:var(--font-pixel);font-size:.5rem;color:var(--cyan);margin-bottom:1rem;
+  text-shadow:2px 2px 0 #000,0 0 10px var(--cyan);
+}
+.form-group{margin-bottom:.8rem}
+.form-group label{display:block;font-family:var(--font-pixel);font-size:.35rem;color:var(--text);margin-bottom:.3rem}
+.form-group input{
+  width:100%;padding:.5rem .7rem;
+  background:rgba(0,0,0,.5);border:var(--pixel) solid;border-color:#444 #222 #222 #444;
+  color:var(--text);font-family:var(--font-body);font-size:1rem;
+  transition:border-color .3s;
+}
+.form-group input:focus{border-color:var(--cyan);box-shadow:0 0 8px rgba(26,188,156,.3)}
+.btn-register{
+  width:100%;font-family:var(--font-pixel);font-size:.4rem;
+  background:linear-gradient(180deg,var(--cyan) 0%,#16A085 100%);
+  color:#fff;padding:.7rem;text-transform:uppercase;
+  border:var(--pixel) solid;border-color:#48C9B0 #0E6655 #0E6655 #48C9B0;
+  box-shadow:0 3px 0 #000;transition:all .2s;margin-top:.4rem;
+}
+.btn-register:hover{transform:translateY(-2px);box-shadow:0 5px 0 #000,0 0 15px rgba(26,188,156,.3)}
+.xp-display{
+  background:linear-gradient(180deg,rgba(139,69,19,.85) 0%,rgba(101,67,33,.9) 100%);
+  border:var(--pixel) solid;border-color:var(--gold) #B8860B #B8860B var(--gold);
+  box-shadow:0 4px 0 #000,0 0 20px rgba(255,215,0,.2);
+  padding:1.3rem;text-align:center;backdrop-filter:blur(4px);
+}
+.xp-display h3{font-family:var(--font-pixel);font-size:.5rem;color:var(--gold);margin-bottom:.8rem;text-shadow:2px 2px 0 #000}
+.xp-bar-container{
+  background:rgba(0,0,0,.5);border:var(--pixel) solid;border-color:#444 #222 #222 #444;
+  height:25px;overflow:hidden;margin-bottom:.8rem;position:relative;
+}
+.xp-bar{height:100%;background:linear-gradient(180deg,var(--gold) 0%,var(--orange) 100%);transition:width 1s ease;position:relative}
+.xp-bar-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-pixel);font-size:.3rem;color:#fff;text-shadow:1px 1px 0 #000;z-index:2}
+.rewards-list{display:flex;flex-direction:column;gap:.5rem;margin-top:.8rem}
+.reward-item{
+  display:flex;align-items:center;gap:.6rem;
+  background:linear-gradient(180deg,var(--brown) 0%,var(--brown-dark) 100%);
+  padding:.5rem .7rem;
+  border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;
+  box-shadow:0 2px 0 #000;transition:all .2s;
+}
+.reward-item:hover{transform:translateX(4px);border-color:var(--gold)}
+.reward-icon{font-size:1.2rem}
+.reward-name{font-family:var(--font-pixel);font-size:.3rem;color:var(--gold)}
+.reward-xp{font-family:var(--font-pixel);font-size:.25rem;color:var(--cyan);margin-top:.1rem}
+.leaderboard{
+  background:linear-gradient(180deg,var(--brown) 0%,var(--brown-dark) 100%);
+  border:var(--pixel) solid;border-color:var(--orange) #A04000 #A04000 var(--orange);
+  box-shadow:0 4px 0 #000,0 0 10px rgba(230,126,34,.2);
+  padding:1rem;margin-top:1.2rem;
+}
+.leaderboard h3{font-family:var(--font-pixel);font-size:.4rem;color:var(--orange);margin-bottom:.8rem;text-align:center;text-shadow:2px 2px 0 #000}
+.leaderboard-item{display:flex;align-items:center;gap:.5rem;padding:.3rem 0;border-bottom:2px solid rgba(255,255,255,.05)}
+.leaderboard-item:last-child{border-bottom:none}
+.lb-rank{font-family:var(--font-pixel);font-size:.35rem;width:25px;text-align:center}
+.lb-rank.gold{color:var(--gold);text-shadow:0 0 8px var(--gold)}
+.lb-rank.silver{color:#BDC3C7}.lb-rank.bronze{color:var(--orange)}
+.lb-name{flex:1;font-family:var(--font-pixel);font-size:.3rem}
+.lb-xp{font-family:var(--font-pixel);font-size:.3rem;color:var(--cyan)}
+
+/* === CONTACT === */
+#contact{background:rgba(0,0,0,.4)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:900px;margin:0 auto}
+.contact-card{
+  display:flex;align-items:center;gap:.8rem;
+  background:linear-gradient(180deg,rgba(139,69,19,.85) 0%,rgba(101,67,33,.9) 100%);
+  padding:.8rem 1rem;
+  border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;
+  box-shadow:0 3px 0 #000;transition:all .3s cubic-bezier(.25,.46,.45,.94);
+  backdrop-filter:blur(4px);
+}
+.contact-card:hover{transform:translateX(6px);border-color:var(--gold);box-shadow:0 4px 0 #000,0 0 15px rgba(255,215,0,.15)}
+.contact-card-icon{font-size:1.3rem;width:35px;height:35px;display:flex;align-items:center;justify-content:center;background:rgba(255,215,0,.1);border:2px solid var(--gold);flex-shrink:0}
+.contact-card-label{font-family:var(--font-pixel);font-size:.3rem;color:var(--text)}
+.contact-card-value{font-family:var(--font-pixel);font-size:.35rem;color:var(--gold);margin-top:.15rem}
+.contact-map{border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;box-shadow:0 4px 0 #000;min-height:280px;overflow:hidden}
+.contact-map iframe{width:100%;height:100%;border:none;filter:invert(.9) hue-rotate(180deg) saturate(.5)}
+.social-links{display:flex;gap:.6rem;margin-top:.8rem}
+.social-link{
+  width:35px;height:35px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  background:linear-gradient(180deg,var(--brown) 0%,var(--brown-dark) 100%);
+  border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;
+  box-shadow:0 2px 0 #000;transition:all .2s;
+}
+.social-link:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 4px 0 #000,0 0 10px rgba(255,215,0,.3)}
+
+/* === REVIEWS === */
+.reviews-section{margin-top:2.5rem}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8rem;margin-top:1.2rem;max-width:900px;margin-left:auto;margin-right:auto}
+.review-card{
+  background:linear-gradient(180deg,rgba(139,69,19,.85) 0%,rgba(101,67,33,.9) 100%);
+  padding:1rem;
+  border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;
+  box-shadow:0 3px 0 #000;transition:all .3s cubic-bezier(.25,.46,.45,.94);
+  backdrop-filter:blur(4px);
+}
+.review-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 6px 0 #000,0 0 20px rgba(255,215,0,.15)}
+.review-stars{color:var(--gold);font-size:.9rem;margin-bottom:.5rem;letter-spacing:2px}
+.review-text{font-size:.95rem;color:var(--text);line-height:1.5;margin-bottom:.6rem;font-style:italic}
+.review-author{font-family:var(--font-pixel);font-size:.35rem;color:var(--gold)}
+.review-xp{font-family:var(--font-pixel);font-size:.25rem;color:var(--cyan);margin-top:.15rem}
+.btn-write-review{
+  font-family:var(--font-pixel);font-size:.35rem;
+  background:linear-gradient(180deg,var(--brown) 0%,var(--brown-dark) 100%);
+  color:var(--gold);
+  border:var(--pixel) solid;border-color:var(--gold) #B8860B #B8860B var(--gold);
+  box-shadow:0 3px 0 #000;padding:.5rem 1rem;transition:all .2s;margin-top:1.2rem;
+}
+.btn-write-review:hover{transform:translateY(-2px);box-shadow:0 5px 0 #000,0 0 10px rgba(255,215,0,.3)}
+
+/* === CART === */
+#cart-sidebar{
+  position:fixed;top:0;right:-380px;width:360px;max-width:90vw;height:100vh;
+  background:linear-gradient(180deg,var(--brown-dark) 0%,#000 100%);
+  border-left:var(--pixel) solid var(--gold);
+  box-shadow:-4px 0 0 #000,0 0 20px rgba(0,0,0,.8);
+  z-index:2000;transition:right .3s ease;display:flex;flex-direction:column;
+}
+#cart-sidebar.open{right:0}
+#cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1999;opacity:0;pointer-events:none;transition:opacity .3s}
+#cart-overlay.open{opacity:1;pointer-events:auto}
+.cart-header{padding:.8rem 1rem;border-bottom:var(--pixel) solid #000;box-shadow:0 3px 0 var(--gold);display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-family:var(--font-pixel);font-size:.45rem;color:var(--gold);text-shadow:2px 2px 0 #000}
+.cart-close{background:none;font-size:1.1rem;color:var(--dim);transition:all .2s;padding:.3rem}
+.cart-close:hover{color:var(--red);transform:scale(1.2)}
+.cart-items{flex:1;overflow-y:auto;padding:.8rem 1rem}
+.cart-empty{text-align:center;padding:1.5rem .8rem;color:var(--dim)}
+.cart-empty-icon{font-size:2rem;margin-bottom:.8rem;opacity:.4;animation:float 3s ease-in-out infinite}
+.cart-item{display:flex;gap:.6rem;align-items:center;padding:.6rem 0;border-bottom:2px solid rgba(255,255,255,.05)}
+.cart-item-icon{font-size:1.3rem}
+.cart-item-info{flex:1}
+.cart-item-name{font-family:var(--font-pixel);font-size:.3rem;color:var(--gold)}
+.cart-item-price{font-family:var(--font-pixel);font-size:.25rem;color:var(--green);margin-top:.1rem}
+.cart-item-qty{display:flex;align-items:center;gap:.3rem}
+.qty-btn{
+  width:22px;height:22px;
+  background:var(--brown);color:var(--text);font-size:.8rem;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid;border-color:#D2691E #654321 #654321 #D2691E;
+  box-shadow:0 2px 0 #000;transition:all .2s;
+}
+.qty-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.qty-value{font-family:var(--font-pixel);font-size:.35rem;min-width:18px;text-align:center}
+.cart-footer{padding:.8rem 1rem;border-top:var(--pixel) solid #000;box-shadow:0 -3px 0 var(--gold)}
+.cart-coupon{display:flex;gap:.3rem;margin-bottom:.6rem}
+.cart-coupon input{
+  flex:1;padding:.35rem .5rem;background:rgba(0,0,0,.5);
+  border:var(--pixel) solid;border-color:#444 #222 #222 #444;
+  color:var(--text);font-family:var(--font-body);font-size:.9rem;
+}
+.cart-coupon button{
+  font-family:var(--font-pixel);font-size:.25rem;
+  background:linear-gradient(180deg,var(--cyan) 0%,#16A085 100%);color:#fff;
+  padding:.35rem .5rem;border:2px solid;border-color:#48C9B0 #0E6655 #0E6655 #48C9B0;
+  box-shadow:0 2px 0 #000;
+}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.cart-total-label{font-family:var(--font-pixel);font-size:.45rem}
+.cart-total-value{font-family:var(--font-pixel);font-size:.45rem;color:var(--green);text-shadow:1px 1px 0 #000,0 0 8px var(--green)}
+.cart-delivery,.cart-payment{margin-bottom:.6rem}
+.cart-delivery label,.cart-payment label{display:flex;align-items:center;gap:.4rem;padding:.25rem;font-size:.9rem;color:var(--dim);cursor:pointer}
+.cart-delivery input[type="radio"]{accent-color:var(--gold)}
+.cart-payment input[type="radio"]{accent-color:var(--cyan)}
+.btn-checkout{
+  width:100%;font-family:var(--font-pixel);font-size:.35rem;
+  background:linear-gradient(180deg,#25D366 0%,#128C7E 100%);color:#fff;
+  padding:.7rem;text-transform:uppercase;
+  border:var(--pixel) solid;border-color:#58D68D #0E6655 #0E6655 #58D68D;
+  box-shadow:0 3px 0 #000;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:.4rem;
+}
+#cart-fab{
+  position:fixed;bottom:100px;right:1.5rem;z-index:1500;
+  width:50px;height:50px;
+  background:linear-gradient(180deg,var(--gold) 0%,var(--orange) 100%);
+  display:flex;align-items:center;justify-content:center;
+  border:var(--pixel) solid;border-color:#FFE066 #B8860B #B8860B #FFE066;
+  box-shadow:0 4px 0 #000,0 0 20px rgba(255,215,0,.4);transition:all .2s;
+}
+#cart-fab:hover{transform:scale(1.1);box-shadow:0 6px 0 #000,0 0 25px rgba(255,215,0,.6)}
+.cart-icon{font-size:1.2rem}
+#cart-count{
+  position:absolute;top:-3px;right:-3px;
+  font-family:var(--font-pixel);font-size:.25rem;
+  background:linear-gradient(180deg,var(--red) 0%,var(--crimson) 100%);color:#fff;
+  width:18px;height:18px;display:flex;align-items:center;justify-content:center;
+  border:2px solid;border-color:#FF6B6B #8B0000 #8B0000 #FF6B6B;
+  box-shadow:0 2px 0 #000;
+}
+
+/* === FLOATING BUTTONS === */
+#sound-toggle{
+  position:fixed;bottom:100px;left:1.5rem;z-index:1500;
+  width:35px;height:35px;
+  background:linear-gradient(180deg,var(--brown) 0%,var(--brown-dark) 100%);font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;
+  box-shadow:0 3px 0 #000;transition:all .2s;
+}
+#sound-toggle:hover{border-color:var(--gold);transform:scale(1.1)}
+#user-profile-btn{
+  position:fixed;top:70px;right:15px;z-index:1500;
+  width:35px;height:35px;
+  background:linear-gradient(180deg,var(--purple) 0%,#5B2D8E 100%);font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  border:var(--pixel) solid;border-color:#BB8FCE #6C3483 #6C3483 #BB8FCE;
+  box-shadow:0 3px 0 #000;transition:all .2s;
+}
+#device-switch-btn{
+  position:fixed;bottom:150px;left:1.5rem;z-index:1500;
+  width:30px;height:30px;font-size:.8rem;
+  background:linear-gradient(180deg,#FF6B9D 0%,#C44569 100%);
+  display:flex;align-items:center;justify-content:center;
+  border:var(--pixel) solid;border-color:#FF9FF3 #833471 #833471 #FF9FF3;
+  box-shadow:0 3px 0 #000;transition:all .2s;
+}
+
+/* === MODAL === */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:3000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.modal-overlay.active{display:flex}
+.modal-content{
+  background:linear-gradient(180deg,var(--brown) 0%,var(--brown-dark) 100%);
+  border:var(--pixel) solid;border-color:var(--purple) #6C3483 #6C3483 var(--purple);
+  box-shadow:0 6px 0 #000,0 0 20px rgba(155,89,182,.3);
+  padding:1.3rem;max-width:400px;width:90%;max-height:90vh;overflow-y:auto;
+  animation:slideUp .3s ease-out;position:relative;
+}
+.modal-title{font-family:var(--font-pixel);font-size:.5rem;color:var(--purple);margin-bottom:.8rem;text-align:center;text-shadow:2px 2px 0 #000,0 0 10px var(--purple)}
+.modal-close{position:absolute;top:8px;right:10px;background:none;font-size:1.1rem;color:var(--dim);transition:all .2s}
+.user-info-card{background:rgba(0,0,0,.3);border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;padding:.8rem;margin-bottom:.8rem}
+.user-info-row{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;border-bottom:2px solid rgba(255,255,255,.05)}
+.user-info-row:last-child{border-bottom:none}
+.user-info-label{font-family:var(--font-pixel);font-size:.3rem;color:var(--dim)}
+.user-info-value{font-family:var(--font-pixel);font-size:.3rem;color:var(--gold);text-align:right;max-width:60%;word-break:break-all}
+.admin-badge{
+  display:inline-block;font-family:var(--font-pixel);font-size:.3rem;
+  background:linear-gradient(180deg,var(--gold) 0%,var(--orange) 100%);color:#000;
+  padding:.2rem .5rem;border:2px solid;border-color:#FFE066 #B8860B #B8860B #FFE066;
+  box-shadow:0 2px 0 #000;animation:glow 2s ease-in-out infinite;
+}
+.admin-panel{display:none;margin-top:1.2rem;padding-top:.8rem;border-top:var(--pixel) solid rgba(155,89,182,.3)}
+.admin-panel.active{display:block}
+.admin-section-title{font-family:var(--font-pixel);font-size:.4rem;color:var(--orange);margin-bottom:.6rem;text-shadow:1px 1px 0 #000}
+.admin-item{background:rgba(0,0,0,.3);border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;padding:.6rem;margin-bottom:.5rem;box-shadow:0 2px 0 #000}
+.admin-btn{font-family:var(--font-pixel);font-size:.25rem;padding:.25rem .5rem;border:var(--pixel) solid;box-shadow:0 2px 0 #000;transition:all .2s}
+.admin-btn-edit{background:linear-gradient(180deg,var(--blue) 0%,#3A6BD4 100%);color:#fff;border-color:#7BA3FF #2A5BA4 #2A5BA4 #7BA3FF}
+.admin-btn-delete{background:linear-gradient(180deg,var(--red) 0%,var(--crimson) 100%);color:#fff;border-color:#FF6B6B #8B0000 #8B0000 #FF6B6B}
+.admin-btn-add{background:linear-gradient(180deg,var(--green) 0%,#27AE60 100%);color:#fff;border-color:#58D68D #1E8449 #1E8449 #58D68D;width:100%;padding:.5rem;margin-top:.5rem;font-size:.3rem}
+.admin-input,.admin-textarea{
+  width:100%;padding:.4rem .5rem;margin-bottom:.3rem;
+  background:rgba(0,0,0,.5);border:var(--pixel) solid;border-color:#444 #222 #222 #444;
+  color:var(--text);font-family:var(--font-body);font-size:.9rem;
+}
+.admin-textarea{resize:vertical;min-height:40px}
+
+/* === FOOTER === */
+#footer{
+  padding:1.5rem 1rem 1rem;position:relative;z-index:1;
+  background:linear-gradient(180deg,rgba(101,67,33,.7) 0%,rgba(0,0,0,.85) 100%);
+  border-top:var(--pixel) solid var(--gold);
+  box-shadow:0 -3px 0 #000,0 0 25px rgba(255,215,0,.2);
+  text-align:center;backdrop-filter:blur(2px);
+}
+.footer-logo{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(1rem,3vw,1.5rem);
+  font-weight:900;
+  color:var(--gold);
+  margin-bottom:.4rem;
+  text-shadow:3px 3px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 0 20px var(--gold);
+  -webkit-text-stroke:1px #000;
+  letter-spacing:1px;
+}
+.footer-tagline{font-size:.9rem;color:var(--text);margin-bottom:.8rem}
+.footer-links{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;margin-bottom:.8rem}
+.footer-links a{font-family:var(--font-pixel);font-size:.3rem;color:var(--dim);transition:all .2s}
+.footer-links a:hover{color:var(--gold);transform:scale(1.1)}
+.footer-copy{font-family:var(--font-pixel);font-size:.25rem;color:rgba(255,255,255,.2);margin-top:.6rem}
+
+/* === DEVICE SELECTION === */
+#device-selection{
+  position:fixed;inset:0;z-index:10001;
+  background:linear-gradient(180deg,var(--sky) 0%,var(--sky-light) 50%,var(--sky-dark) 100%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;
+}
+#device-selection.hidden{display:none}
+.device-buttons{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+.device-btn{
+  background:linear-gradient(180deg,var(--brown) 0%,var(--brown-dark) 100%);
+  border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;
+  box-shadow:0 4px 0 #000;padding:1.2rem 1.8rem;
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  min-width:140px;transition:all .3s;
+}
+.device-btn:hover{transform:translateY(-3px);box-shadow:0 7px 0 #000,0 0 20px rgba(255,215,0,.3);border-color:var(--gold)}
+.device-icon{font-size:2rem}
+.device-label{font-family:var(--font-pixel);font-size:.35rem;color:var(--gold)}
+
+/* === ANIMATIONS === */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 10px var(--gold)}50%{box-shadow:0 0 25px var(--gold),0 0 40px var(--orange)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rainbow{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+@keyframes scanline{0%{transform:translateY(-100%)}100%{transform:translateY(100vh)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.reveal{opacity:0;transform:translateY(25px);transition:all .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* === SCANLINE OVERLAY === */
+body::after{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,.02) 3px,
+    rgba(0,0,0,.02) 4px
+  );
+}
+
+/* === RESPONSIVE === */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .menu-grid{grid-template-columns:1fr}
+  .loyalty-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .hero-buttons{flex-direction:column;align-items:center}
+  #cart-sidebar{width:100%;max-width:100%}
+  .palm-tree,.ring{display:none}
+  .platform{height:60px}
+}
+@media(max-width:500px){
+  .hero-mascot{font-size:2rem}
+  .logo-title{font-size:1.2rem}
+  .menu-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- CLOUDS -->
+<div class="cloud cloud-1"></div>
+<div class="cloud cloud-2"></div>
+<div class="cloud cloud-3"></div>
+
+<!-- DEVICE SELECTION -->
+<div id="device-selection">
+  <div style="text-align:center">
+    <div style="font-size:2.5rem;margin-bottom:.8rem;animation:float 3s ease-in-out infinite">🥟</div>
+    <h1 style="font-family:'Press Start 2P',monospace;font-size:clamp(1.5rem,5vw,3rem);font-weight:900;color:var(--gold);text-shadow:4px 4px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,0 0 40px var(--gold),0 0 80px var(--orange);animation:rainbow 8s linear infinite;-webkit-text-stroke:2px #000;letter-spacing:2px">PASTELÂNDIA</h1>
+    <p style="font-family:var(--font-pixel);font-size:.35rem;color:var(--text);margin-top:.6rem">Como você está acessando?</p>
+  </div>
+  <div class="device-buttons">
+    <button class="device-btn" onclick="selectDevice('mobile')"><span class="device-icon">📱</span><span class="device-label">CELULAR</span></button>
+    <button class="device-btn" onclick="selectDevice('desktop')"><span class="device-icon">💻</span><span class="device-label">COMPUTADOR</span></button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo"><span class="nav-logo-icon">🥟</span><span>PASTELÂNDIA</span></a>
+    <div class="nav-links">
+      <a href="#menu">Cardápio</a>
+      <a href="#loyalty">XP</a>
+      <a href="#contact">Contato</a>
+      <button class="nav-cta" onclick="openCart()">🛒 PEDIR</button>
+    </div>
+    <button class="hamburger" onclick="toggleMobile()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#menu" onclick="closeMobile()">Cardápio</a>
+  <a href="#loyalty" onclick="closeMobile()">XP Gamer</a>
+  <a href="#contact" onclick="closeMobile()">Contato</a>
+  <button class="btn-primary" onclick="closeMobile();openCart()">🛒 PEDIR AGORA</button>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- Decorative elements -->
+  <div class="palm-tree">
+    <div class="palm-leaves">
+      <div class="palm-leaf"></div><div class="palm-leaf"></div><div class="palm-leaf"></div>
+      <div class="palm-leaf"></div><div class="palm-leaf"></div><div class="palm-leaf"></div>
+    </div>
+    <div class="palm-trunk"></div>
+  </div>
+  <div class="ring ring-1"></div>
+  <div class="ring ring-2"></div>
+  
+
+  
+  <div class="hero-content">
+    <div class="logo-container">
+      <span class="logo-cookie">🥟</span>
+      <h1 class="logo-title">PASTELÂNDIA</h1>
+      <div class="logo-banner">• DESDE 199X •</div>
+    </div>
+    <p class="hero-subtitle">Pastéis Épicos, Sabor Inesquecível!</p>
+    <p class="hero-desc">A melhor de Custódia e região. Peça agora e ganhe XP a cada compra!</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn-primary">📋 VER CARDÁPIO</a>
+      <button class="btn-secondary" onclick="openCart()">🛒 PEDIR AGORA</button>
+    </div>
+    <div class="hero-hud">
+      <div class="hud-item"><span class="hud-value" data-count="23">0</span>SABORES</div>
+      <div class="hud-item"><span class="hud-value" data-count="10000">0</span>PASTÉIS/MÊS</div>
+      <div class="hud-item"><span class="hud-value" data-count="5">0</span>ANOS</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="section">
+  <div class="section-header reveal">
+    <span class="section-tag">// SELECT YOUR FUEL</span>
+    <h2 class="section-title">🥟 CARDÁPIO</h2>
+  </div>
+  <div class="menu-tabs reveal">
+    <button class="menu-tab active" data-cat="tradicionais">🥟 Tradicionais</button>
+    <button class="menu-tab" data-cat="especiais">⭐ Especiais</button>
+  </div>
+  <div class="menu-grid" id="menu-grid"></div>
+</section>
+
+<!-- LOYALTY -->
+<section id="loyalty" class="section">
+  <div class="section-header reveal">
+    <span class="section-tag">// LEVEL UP YOUR GAME</span>
+    <h2 class="section-title">🏆 SISTEMA XP GAMER</h2>
+  </div>
+  <div class="loyalty-inner">
+    <div class="loyalty-grid">
+      <div class="loyalty-form-card reveal">
+        <h3>👤 SEU PERFIL</h3>
+        <div id="loyalty-user-info" style="text-align:center;padding:.8rem 0">
+          <p style="font-size:.9rem;color:var(--dim);margin-bottom:.8rem">Faça login para acompanhar seu XP!</p>
+          <button class="btn-register" onclick="openProfileModal()">🎮 ABRIR PERFIL</button>
+          <div id="loyalty-logged-info" style="display:none;margin-top:.8rem">
+            <div style="font-family:var(--font-pixel);font-size:.3rem;color:var(--dim);margin-bottom:.2rem">Logado como:</div>
+            <div id="loyalty-user-name" style="font-family:var(--font-pixel);font-size:.35rem;color:var(--gold);margin-bottom:.15rem"></div>
+            <div id="loyalty-user-email" style="font-family:var(--font-pixel);font-size:.25rem;color:var(--cyan)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="xp-display">
+          <h3>⭐ SEU XP</h3>
+          <div class="xp-bar-container">
+            <div class="xp-bar" id="xp-bar" style="width:0%"></div>
+            <div class="xp-bar-text" id="xp-bar-text">0 / 500 XP</div>
+          </div>
+          <p style="font-size:.9rem;color:var(--dim)">Cada R$1 gasto = 1 XP ganho!</p>
+        </div>
+        <div class="rewards-list">
+          <div class="reward-item"><span class="reward-icon">🥤</span><div><div class="reward-name">Refrigerante Grátis</div><div class="reward-xp">500 XP</div></div></div>
+          <div class="reward-item"><span class="reward-icon">🥟</span><div><div class="reward-name">Pastel Grátis</div><div class="reward-xp">1.000 XP</div></div></div>
+          <div class="reward-item"><span class="reward-icon">🍔</span><div><div class="reward-name">Combo Especial</div><div class="reward-xp">2.500 XP</div></div></div>
+          <div class="reward-item"><span class="reward-icon">👑</span><div><div class="reward-name">Nível Lendário</div><div class="reward-xp">5.000 XP</div></div></div>
+        </div>
+        <div class="leaderboard">
+          <h3>🏅 RANKING</h3>
+          <div id="leaderboard-list">
+            <div class="leaderboard-item"><span class="lb-rank gold">1º</span><span class="lb-name">Carlos G.</span><span class="lb-xp">4.820 XP</span></div>
+            <div class="leaderboard-item"><span class="lb-rank silver">2º</span><span class="lb-name">Maria S.</span><span class="lb-xp">3.650 XP</span></div>
+            <div class="leaderboard-item"><span class="lb-rank bronze">3º</span><span class="lb-name">João P.</span><span class="lb-xp">2.910 XP</span></div>
+            <div class="leaderboard-item"><span class="lb-rank">4º</span><span class="lb-name">Ana L.</span><span class="lb-xp">1.740 XP</span></div>
+            <div class="leaderboard-item"><span class="lb-rank">5º</span><span class="lb-name">Pedro M.</span><span class="lb-xp">1.200 XP</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="section-header reveal">
+    <span class="section-tag">// GAME OVER? NEVER!</span>
+    <h2 class="section-title">📍 CONTATO</h2>
+  </div>
+  <div style="max-width:900px;margin:0 auto">
+    <div class="contact-grid reveal">
+      <div style="display:flex;flex-direction:column;gap:.6rem">
+        <div class="contact-card"><div class="contact-card-icon">📱</div><div><div class="contact-card-label">WhatsApp</div><div class="contact-card-value">(87) 99619-5743</div></div></div>
+        <a href="https://www.instagram.com/pastelandia_custo?igsh=MWN1eXJ2ZnllZHA5aw%3D%3D" target="_blank" rel="noopener" class="contact-card" style="text-decoration:none;color:inherit"><div class="contact-card-icon">📸</div><div><div class="contact-card-label">Instagram</div><div class="contact-card-value">@pastelandia_custo</div></div></a>
+        <div class="contact-card"><div class="contact-card-icon">📍</div><div><div class="contact-card-label">Endereço</div><div class="contact-card-value">Rua Antonio Jose de Moura, 228 - Custódia/PE</div></div></div>
+        <div class="contact-card"><div class="contact-card-icon">🕐</div><div><div class="contact-card-label">Horário</div><div class="contact-card-value">Ter a Dom: 17h às 23h</div></div></div>
+        <div class="social-links">
+          <a href="https://wa.me/5587996195743" target="_blank" class="social-link" aria-label="WhatsApp">📱</a>
+          <a href="https://www.instagram.com/pastelandia_custo?igsh=MWN1eXJ2ZnllZHA5aw%3D%3D" target="_blank" class="social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="social-link" aria-label="Facebook">👤</a>
+          <a href="#" class="social-link" aria-label="TikTok">🎵</a>
+        </div>
+      </div>
+      <div class="contact-map reveal">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31624.57!2d-37.64!3d-8.09!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7a7!2sCust%C3%B3dia%2C+PE!5e0!3m2!1spt-BR!2sbr!4v1" loading="lazy" title="Localização"></iframe>
+      </div>
+    </div>
+    <!-- Reviews -->
+    <div class="reviews-section reveal">
+      <div class="section-header">
+        <span class="section-tag">// PLAYER REVIEWS</span>
+        <h2 class="section-title">⭐ AVALIAÇÕES</h2>
+      </div>
+      <div class="reviews-grid" id="reviews-grid">
+        <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Melhor pastel da região! O ambiente retrô é incrível!"</p><div class="review-author">Carlos G.</div><div class="review-xp">🏆 4.820 XP</div></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"O pastel de carne é sensacional! Massa crocante e recheio generoso."</p><div class="review-author">Maria S.</div><div class="review-xp">🥈 3.650 XP</div></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Ambiente nostálgico demais! E o pastel de chocolate é divino."</p><div class="review-author">João P.</div><div class="review-xp">🥉 2.910 XP</div></div>
+      </div>
+      <div style="text-align:center"><button class="btn-write-review" onclick="writeReview()">✍️ ESCREVER AVALIAÇÃO</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<aside id="cart-sidebar">
+  <div class="cart-header"><h3>🛒 CARRINHO</h3><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty"><div class="cart-empty-icon">🎮</div><p style="font-family:var(--font-pixel);font-size:.35rem">Carrinho vazio!</p><p style="font-size:.85rem;margin-top:.4rem;color:var(--dim)">Adicione itens do cardápio</p></div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-coupon"><input type="text" id="coupon-input" placeholder="Cupom"><button onclick="applyCoupon()">APLICAR</button></div>
+    <div class="cart-delivery">
+      <label><input type="radio" name="delivery" value="retirada" checked> 🏪 Retirada no local</label>
+      <label><input type="radio" name="delivery" value="entrega"> 🛵 Entrega (R$ 5,00)</label>
+    </div>
+    <div class="cart-payment">
+      <label style="font-family:var(--font-pixel);font-size:.3rem;color:var(--dim);margin-bottom:.2rem;display:block">💳 Pagamento:</label>
+      <label><input type="radio" name="payment" value="pix" checked> 📱 PIX</label>
+      <label><input type="radio" name="payment" value="dinheiro"> 💵 Dinheiro</label>
+    </div>
+    <div class="cart-total"><span class="cart-total-label">Total</span><span class="cart-total-value" id="cart-total">R$ 0,00</span></div>
+    <button class="btn-checkout" onclick="checkout()"><span>📱</span> ENVIAR PEDIDO</button>
+  </div>
+</aside>
+<div id="cart-overlay" onclick="closeCart()"></div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-logo">PASTELÂNDIA</div>
+  <p class="footer-tagline">A melhor de Custódia e região!</p>
+  <div class="footer-links">
+    <a href="#menu">Cardápio</a>
+    <a href="#loyalty">XP Gamer</a>
+    <a href="#contact">Contato</a>
+  </div>
+  <p class="footer-copy">&copy; 2025 Pastelândia. Todos os direitos reservados.</p>
+</footer>
+
+<!-- PLATFORM (bottom decoration) -->
+<div class="platform"><div class="grass"></div></div>
+
+<!-- FLOATING BUTTONS -->
+<button id="user-profile-btn" onclick="openProfileModal()" aria-label="Perfil">👤</button>
+<button id="device-switch-btn" onclick="switchDevice()" aria-label="Alterar dispositivo">🔄</button>
+
+<!-- LOGIN/REGISTER MODAL -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal-content" style="position:relative">
+    <button class="modal-close" onclick="closeLoginModal()">✕</button>
+    <div id="login-form">
+      <h3 class="modal-title">🎮 ENTRAR NO JOGO</h3>
+      <div class="form-group"><label>Nome</label><input type="text" id="login-name" placeholder="Seu nome"></div>
+      <div class="form-group"><label>Telefone</label><input type="tel" id="login-phone" placeholder="(00) 00000-0000"></div>
+      <div class="form-group"><label>Gmail</label><input type="email" id="login-email" placeholder="seu@gmail.com"></div>
+      <button class="btn-register" onclick="registerUser()">▶ REGISTRAR</button>
+      <p style="font-family:var(--font-pixel);font-size:.25rem;color:var(--dim);text-align:center;margin-top:.6rem">
+        Já tem conta? <a href="#" onclick="showUserPanel()" style="color:var(--cyan)">Ver perfil</a>
+      </p>
+    </div>
+    <div id="user-panel" style="display:none">
+      <h3 class="modal-title">👤 MEU PERFIL</h3>
+      <div class="user-info-card">
+        <div class="user-info-row"><span class="user-info-label">Nome:</span><span class="user-info-value" id="profile-name">-</span></div>
+        <div class="user-info-row"><span class="user-info-label">Telefone:</span><span class="user-info-value" id="profile-phone">-</span></div>
+        <div class="user-info-row"><span class="user-info-label">Gmail:</span><span class="user-info-value" id="profile-email">-</span></div>
+        <div class="user-info-row"><span class="user-info-label">XP Total:</span><span class="user-info-value" id="profile-xp" style="color:var(--green)">0 XP</span></div>
+      </div>
+      <div id="admin-badge-container" style="text-align:center;display:none"><span class="admin-badge">👑 ADMINISTRADOR</span></div>
+      <button class="btn-register" onclick="showUserOrders()" style="background:linear-gradient(180deg,var(--cyan) 0%,#16A085 100%);border-color:#48C9B0 #0E6655 #0E6655 #48C9B0;margin-top:.6rem">📋 MEUS PEDIDOS</button>
+      <div id="user-orders-panel" style="display:none;margin-top:.6rem">
+        <h4 style="font-family:var(--font-pixel);font-size:.35rem;color:var(--cyan);margin-bottom:.6rem">📋 HISTÓRICO</h4>
+        <div id="user-orders-list"></div>
+      </div>
+      <button class="btn-register" onclick="logoutUser()" style="background:linear-gradient(180deg,var(--red) 0%,var(--crimson) 100%);border-color:#FF6B6B #8B0000 #8B0000 #FF6B6B;margin-top:.4rem">🚪 SAIR</button>
+      <div class="admin-panel" id="admin-panel">
+        <h3 class="admin-section-title">⚙️ PAINEL ADMIN</h3>
+        <div id="admin-content"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING BUTTONS -->
+<button id="cart-fab" aria-label="Carrinho"><span class="cart-icon">🛒</span><span id="cart-count">0</span></button>
+<button id="sound-toggle" aria-label="Som">🔊</button>
+
+<script>
+// === DEVICE ===
+function switchDevice(){document.getElementById('device-selection').classList.remove('hidden');document.body.classList.remove('mobile-mode','desktop-mode')}
+function selectDevice(d){
+  localStorage.setItem('pastelandia_device',d);
+  document.body.classList.remove('mobile-mode','desktop-mode');
+  document.body.classList.add(d+'-mode');
+  document.getElementById('device-selection').classList.add('hidden');
+  if(typeof currentUser!=='undefined'&&currentUser)trackVisit();
+}
+window.addEventListener('DOMContentLoaded',function(){
+  const s=localStorage.getItem('pastelandia_device');
+  if(s){document.body.classList.add(s+'-mode');document.getElementById('device-selection').classList.add('hidden')}
+});
+
+// === MENU DATA ===
+const menuData={
+  tradicionais:[
+    {id:1,name:'Carne Moída',desc:'Carne moída temperada com especiarias da casa.',price:12.00,icon:'🥟',xp:12,badge:'BEST SELLER'},
+    {id:2,name:'Carne Moída c/ Queijo',desc:'Carne moída com mussarela derretida.',price:12.00,icon:'🧀',xp:12},
+    {id:3,name:'Carne Moída Acebolada',desc:'Carne moída com cebola caramelizada.',price:12.00,icon:'🧅',xp:12},
+    {id:4,name:'Frango Desfiado',desc:'Frango desfiado temperado com ervas finas.',price:12.00,icon:'🍗',xp:12},
+    {id:5,name:'Frango c/ Queijo',desc:'Frango desfiado com mussarela.',price:12.00,icon:'🧀',xp:12},
+    {id:6,name:'Frango c/ Catupiry',desc:'Frango desfiado com catupiry cremoso.',price:12.00,icon:'🍗',xp:12,badge:'FAVORITO'},
+    {id:7,name:'Presunto e Queijo',desc:'Presunto e mussarela na massa crocante.',price:12.00,icon:'🥓',xp:12},
+    {id:8,name:'Queijo Mussarela',desc:'Mussarela derretida na massa dourada.',price:12.00,icon:'🧀',xp:12},
+    {id:9,name:'Calabresa',desc:'Calabresa defumada fatiada na massa crocante.',price:12.00,icon:'🌶️',xp:12},
+    {id:10,name:'Calabresa Acebolada',desc:'Calabresa com cebola roxa caramelizada.',price:12.00,icon:'🧅',xp:12},
+    {id:11,name:'Calabresa c/ Queijo',desc:'Calabresa com mussarela derretida.',price:12.00,icon:'🧀',xp:12},
+    {id:12,name:'Pizza',desc:'Mussarela, presunto, tomate e orégano.',price:12.00,icon:'🍕',xp:12},
+    {id:13,name:'Bacon c/ Queijo',desc:'Bacon crocante com mussarela derretida.',price:12.00,icon:'🥓',xp:12},
+    {id:14,name:'Carne Seca',desc:'Carne seca desfiada temperada com especiarias.',price:12.00,icon:'🥩',xp:12,badge:'REGIONAL'},
+    {id:15,name:'Carne Seca c/ Queijo',desc:'Carne seca com mussarela derretida.',price:12.00,icon:'🥩',xp:12},
+    {id:16,name:'Charque',desc:'Charque desfiado temperado com especiarias.',price:12.00,icon:'🥩',xp:12},
+    {id:17,name:'Charque c/ Queijo',desc:'Charque com mussarela derretida.',price:12.00,icon:'🥩',xp:12,badge:'NORDESTINO'},
+  ],
+  especiais:[
+    {id:18,name:'À Moda da Casa',desc:'Carne, presunto, mussarela, milho, ervilha e azeitona.',price:16.00,icon:'👨‍🍳',xp:16,badge:'ESPECIAL'},
+    {id:19,name:'Sertanejo',desc:'Carne seca, queijo coalho, cebola e orégano.',price:16.00,icon:'🤠',xp:16,badge:'REGIONAL'},
+    {id:20,name:'Pastel Tudão',desc:'Carne, frango, presunto, mussarela, calabresa, milho, ervilha, ovo e azeitona.',price:16.00,icon:'💪',xp:16,badge:'XL SIZE'},
+    {id:21,name:'Nordestino',desc:'Carne de sol, queijo coalho, cebola roxa e coentro.',price:16.00,icon:'🌵',xp:16,badge:'NORDESTINO'},
+    {id:22,name:'Calabresa c/ Cheddar',desc:'Calabresa fatiada, cebola refogada e cheddar cremoso.',price:16.00,icon:'🧀',xp:16},
+    {id:23,name:'Strogonoff de Frango',desc:'Frango desfiado com molho de strogonoff e batata palha.',price:16.00,icon:'🍗',xp:16,badge:'NOVIDADE'},
+  ]
+};
+
+// === STATE ===
+let cart=[],couponApplied=false,soundEnabled=true,audioCtx;
+function initAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)()}
+function playCoinSound(){if(!soundEnabled)return;try{initAudio();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.type='square';o.frequency.setValueAtTime(988,audioCtx.currentTime);o.frequency.setValueAtTime(1319,audioCtx.currentTime+.08);g.gain.setValueAtTime(.08,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.2);o.start(audioCtx.currentTime);o.stop(audioCtx.currentTime+.2)}catch(e){}}
+function playPowerUp(){if(!soundEnabled)return;try{initAudio();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.type='square';o.frequency.setValueAtTime(523,audioCtx.currentTime);o.frequency.setValueAtTime(659,audioCtx.currentTime+.1);o.frequency.setValueAtTime(784,audioCtx.currentTime+.2);o.frequency.setValueAtTime(1047,audioCtx.currentTime+.3);g.gain.setValueAtTime(.06,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.45);o.start(audioCtx.currentTime);o.stop(audioCtx.currentTime+.45)}catch(e){}}
+
+// === RENDER MENU ===
+function renderMenu(cat){
+  const grid=document.getElementById('menu-grid');
+  const items=menuData[cat]||[];
+  grid.innerHTML=items.map(item=>`
+    <div class="menu-card">
+      <div class="menu-card-top">
+        <div class="menu-card-name">${item.icon} ${item.name}</div>
+        ${item.badge?`<span class="menu-card-badge">${item.badge}</span>`:''}
+      </div>
+      <div class="menu-card-desc">${item.desc}</div>
+      <div class="menu-card-bottom">
+        <div>
+          <div class="menu-card-price">R$ ${item.price.toFixed(2).replace('.',',')}</div>
+          <div class="menu-card-xp">+${item.xp} XP</div>
+        </div>
+        <button class="btn-add" onclick="addToCart(${item.id})">+ ADD</button>
+      </div>
+    </div>
+  `).join('');
+}
+document.querySelectorAll('.menu-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');renderMenu(tab.dataset.cat);playCoinSound();
+  });
+});
+
+// === CART ===
+function addToCart(id){
+  const item=Object.values(menuData).flat().find(i=>i.id===id);if(!item)return;
+  const ex=cart.find(c=>c.id===id);if(ex)ex.qty++;else cart.push({...item,qty:1});
+  updateCart();playCoinSound();
+  const fab=document.getElementById('cart-fab');fab.style.transform='scale(1.2)';setTimeout(()=>fab.style.transform='',200);
+}
+function changeQty(id,d){const item=cart.find(c=>c.id===id);if(!item)return;item.qty+=d;if(item.qty<=0)cart=cart.filter(c=>c.id!==id);updateCart()}
+function updateCart(){
+  const c=document.getElementById('cart-items'),f=document.getElementById('cart-footer'),n=document.getElementById('cart-count'),t=document.getElementById('cart-total');
+  const total=cart.reduce((s,c)=>s+c.qty,0);n.textContent=total;
+  if(cart.length===0){f.style.display='none';c.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🎮</div><p style="font-family:var(--font-pixel);font-size:.35rem">Carrinho vazio!</p><p style="font-size:.85rem;margin-top:.4rem;color:var(--dim)">Adicione itens do cardápio</p></div>';return}
+  f.style.display='block';
+  c.innerHTML=cart.map(i=>`<div class="cart-item"><span class="cart-item-icon">${i.icon}</span><div class="cart-item-info"><div class="cart-item-name">${i.name}</div><div class="cart-item-price">R$ ${(i.price*i.qty).toFixed(2).replace('.',',')}</div></div><div class="cart-item-qty"><button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button><span class="qty-value">${i.qty}</span><button class="qty-btn" onclick="changeQty(${i.id},1)">+</button></div></div>`).join('');
+  let tot=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  if(document.querySelector('input[name="delivery"]:checked')?.value==='entrega')tot+=5;
+  if(couponApplied)tot*=.9;
+  t.textContent='R$ '+tot.toFixed(2).replace('.',',');
+}
+function openCart(){document.getElementById('cart-sidebar').classList.add('open');document.getElementById('cart-overlay').classList.add('open');document.body.style.overflow='hidden'}
+function closeCart(){document.getElementById('cart-sidebar').classList.remove('open');document.getElementById('cart-overlay').classList.remove('open');document.body.style.overflow=''}
+function applyCoupon(){
+  const c=document.getElementById('coupon-input').value.trim().toUpperCase();
+  if(c==='PASTEL10'||c==='GAMER10'){couponApplied=true;playPowerUp();alert('🎉 Cupom 10% aplicado!');updateCart()}
+  else alert('❌ Cupom inválido. Tente PASTEL10 ou GAMER10');
+}
+document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener('change',updateCart));
+
+// === SYNC API ===
+async function testServerConnection(){
+  try{
+    const r=await fetch('/api/test');
+    if(r.ok){
+      const data=await r.json();
+      console.log('✅ Conexão com servidor OK:',data.message);
+      return true;
+    }
+  }catch(e){
+    console.error('❌ Servidor não está respondendo:',e);
+  }
+  return false;
+}
+
+const Sync={
+  async getOrders(){
+    try{
+      const r=await fetch('/api/orders');
+      if(r.ok){
+        const data=await r.json();
+        console.log('✅ Pedidos carregados:',data.length,'pedidos');
+        return data;
+      }else{
+        console.error('❌ Erro ao carregar pedidos:',r.status);
+      }
+    }catch(e){
+      console.error('❌ Erro de conexão ao carregar pedidos:',e);
+    }
+    return null;
+  },
+  async pushOrder(o){
+    try{
+      console.log('📤 Enviando pedido para servidor...',o.id);
+      const r=await fetch('/api/orders',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(o)
+      });
+      if(r.ok){
+        const result=await r.json();
+        console.log('✅ Pedido enviado com sucesso! ID:',result.id);
+        return result;
+      }else{
+        console.error('❌ Erro ao enviar pedido:',r.status);
+      }
+    }catch(e){
+      console.error('❌ Erro de conexão ao enviar pedido:',e);
+    }
+    return null;
+  },
+  async updateOrder(id,b){
+    try{
+      const r=await fetch('/api/orders/'+id,{
+        method:'PUT',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(b)
+      });
+      if(r.ok){
+        const result=await r.json();
+        console.log('✅ Pedido atualizado:',id);
+        return result;
+      }else{
+        console.error('❌ Erro ao atualizar pedido:',r.status);
+      }
+    }catch(e){
+      console.error('❌ Erro de conexão ao atualizar pedido:',e);
+    }
+    return null;
+  },
+  async pushUser(u){
+    try{
+      await fetch('/api/users',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(u)
+      });
+      console.log('✅ Usuário sincronizado:',u.email);
+    }catch(e){
+      console.error('❌ Erro ao sincronizar usuário:',e);
+    }
+  },
+  async getUsers(){
+    try{
+      const r=await fetch('/api/users');
+      if(r.ok){
+        const data=await r.json();
+        console.log('✅ Usuários carregados:',data.length);
+        return data;
+      }
+    }catch(e){
+      console.error('❌ Erro ao carregar usuários:',e);
+    }
+    return null;
+  }
+};
+
+// === CHECKOUT ===
+async function checkout(){
+  if(cart.length===0)return;
+  const orderTotal=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const xpEarned=Math.floor(orderTotal);
+  const delivery=document.querySelector('input[name="delivery"]:checked')?.value;
+  const payment=document.querySelector('input[name="payment"]:checked')?.value;
+  let total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  let msg='🥟 *PEDIDO PASTELÂNDIA* 🎮\n\n';
+  cart.forEach(i=>{msg+=`${i.icon} ${i.name} x${i.qty} — R$ ${(i.price*i.qty).toFixed(2).replace('.',',')}\n`});
+  msg+=`\n📦 *Tipo:* ${delivery==='entrega'?'Entrega (R$ 5,00)':'Retirada no local'}`;
+  if(delivery==='entrega')total+=5;
+  msg+=`\n💳 *Pagamento:* ${payment==='pix'?'PIX':'Dinheiro'}`;
+  if(couponApplied){total*=.9;msg+='\n🏷️ *Cupom:* 10% desconto'}
+  msg+=`\n\n💰 *Total: R$ ${total.toFixed(2).replace('.',',')}*`;
+  if(currentUser)msg+=`\n\n⭐ *XP a ganhar:* +${xpEarned} XP`;
+  const order={
+    id:Date.now(),
+    userId:currentUser?currentUser.email:'guest',
+    userName:currentUser?currentUser.name:'Visitante',
+    items:cart.map(i=>({name:i.name,qty:i.qty,price:i.price,icon:i.icon})),
+    total,
+    delivery,
+    payment,
+    status:'pending',
+    date:new Date().toISOString(),
+    xpEarned,
+    xpClaimed:false
+  };
+  
+  console.log('🛒 Criando pedido:',order);
+  
+  // Send to server API (shared between all devices)
+  const result=await Sync.pushOrder(order);
+  
+  if(result&&result.success){
+    console.log('✅ Pedido enviado ao servidor com sucesso!');
+    
+    // Keep local copy for user's order history
+    if(currentUser){
+      const uo=JSON.parse(localStorage.getItem('user_orders_'+currentUser.email)||'[]');
+      uo.push(order);
+      localStorage.setItem('user_orders_'+currentUser.email,JSON.stringify(uo));
+      console.log('💾 Pedido salvo no histórico local do usuário');
+    }
+    
+    window.open(`https://wa.me/5587996195743?text=${encodeURIComponent(msg)}`,'_blank');
+    cart=[];
+    updateCart();
+    if(currentUser)alert(`✅ Pedido enviado!\n⭐ +${xpEarned} XP quando entregue!`);
+  }else{
+    console.error('❌ Falha ao enviar pedido ao servidor');
+    alert('❌ Erro ao enviar pedido. Verifique sua conexão e tente novamente.');
+  }
+}
+
+// === XP ===
+function updateXPBar(){
+  const bar=document.getElementById('xp-bar'),text=document.getElementById('xp-bar-text');
+  const xp=currentUser?(currentUser.xp||0):0;
+  const next=xp<500?500:xp<1000?1000:xp<2500?2500:xp<5000?5000:5000;
+  const prev=xp<500?0:xp<1000?500:xp<2500?1000:xp<5000?2500:5000;
+  bar.style.width=Math.min(((xp-prev)/(next-prev))*100,100)+'%';
+  text.textContent=`${xp} / ${next} XP`;
+}
+
+// === USER SYSTEM ===
+const ADMIN_EMAIL='guilhermebrunocarloslimagomes2@gmail.com';
+let currentUser=JSON.parse(localStorage.getItem('pastelandia_user'))||null;
+
+async function openProfileModal(){
+  document.getElementById('login-modal').classList.add('active');
+  if(currentUser)await showUserPanel();else showLoginForm();
+}
+function closeLoginModal(){document.getElementById('login-modal').classList.remove('active')}
+function showLoginForm(){document.getElementById('login-form').style.display='block';document.getElementById('user-panel').style.display='none'}
+
+async function showUserPanel(){
+  if(!currentUser){showLoginForm();document.getElementById('loyalty-logged-info').style.display='none';return}
+  document.getElementById('login-form').style.display='none';
+  document.getElementById('user-panel').style.display='block';
+  document.getElementById('profile-name').textContent=currentUser.name;
+  document.getElementById('profile-phone').textContent=currentUser.phone;
+  document.getElementById('profile-email').textContent=currentUser.email;
+  document.getElementById('profile-xp').textContent=(currentUser.xp||0)+' XP';
+  document.getElementById('loyalty-logged-info').style.display='block';
+  document.getElementById('loyalty-user-name').textContent=currentUser.name;
+  document.getElementById('loyalty-user-email').textContent=currentUser.email;
+  updateXPBar();
+  if(currentUser.email===ADMIN_EMAIL){
+    document.getElementById('admin-badge-container').style.display='block';
+    document.getElementById('admin-panel').classList.add('active');
+    await renderAdminPanel();
+  }else{
+    document.getElementById('admin-badge-container').style.display='none';
+    document.getElementById('admin-panel').classList.remove('active');
+  }
+}
+
+function registerUser(){
+  const name=document.getElementById('login-name').value.trim();
+  const phone=document.getElementById('login-phone').value.trim();
+  const email=document.getElementById('login-email').value.trim();
+  if(!name||!phone||!email){alert('⚠️ Preencha todos os campos!');return}
+  if(!/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email)){alert('⚠️ Use um Gmail válido (@gmail.com)');return}
+  if(phone.replace(/\D/g,'').length<10){alert('⚠️ Telefone inválido');return}
+  const users=JSON.parse(localStorage.getItem('pastelandia_users')||'[]');
+  const ex=users.find(u=>u.email===email);
+  if(ex){
+    ex.lastVisit=new Date().toISOString();ex.visitCount=(ex.visitCount||0)+1;
+    currentUser=ex;users[users.findIndex(u=>u.email===email)]=ex;
+    localStorage.setItem('pastelandia_users',JSON.stringify(users));
+    localStorage.setItem('pastelandia_user',JSON.stringify(currentUser));
+    Sync.pushUser(currentUser);playPowerUp();alert('🎮 Bem-vindo de volta, '+name+'!');
+  }else{
+    currentUser={name,phone,email,xp:0,joinDate:new Date().toISOString(),lastVisit:new Date().toISOString(),visitCount:1};
+    users.push(currentUser);localStorage.setItem('pastelandia_users',JSON.stringify(users));
+    localStorage.setItem('pastelandia_user',JSON.stringify(currentUser));
+    Sync.pushUser(currentUser);playPowerUp();alert('🎮 Conta criada! Ganhe XP a cada compra!');
+  }
+  showUserPanel();
+}
+function logoutUser(){if(confirm('Sair da conta?')){currentUser=null;localStorage.removeItem('pastelandia_user');showLoginForm();document.getElementById('login-name').value='';document.getElementById('login-phone').value='';document.getElementById('login-email').value=''}}
+
+// === USER ORDERS ===
+async function showUserOrders(){
+  const p=document.getElementById('user-orders-panel');
+  if(p.style.display==='none'){p.style.display='block';await renderUserOrders();
+    if(!window.userOrdersRefreshInterval)window.userOrdersRefreshInterval=setInterval(async()=>{if(p.style.display!=='none')await renderUserOrders()},5000);
+  }else{p.style.display='none';if(window.userOrdersRefreshInterval){clearInterval(window.userOrdersRefreshInterval);window.userOrdersRefreshInterval=null}}
+}
+async function renderUserOrders(){
+  const list=document.getElementById('user-orders-list');
+  if(!list||!currentUser){
+    console.log('⚠️ renderUserOrders: list ou currentUser não disponível');
+    return;
+  }
+  
+  console.log('🔍 Buscando pedidos do usuário:',currentUser.email);
+  
+  let all=await Sync.getOrders();
+  if(!all||all.length===0){
+    console.log('⚠️ Nenhum pedido encontrado no servidor');
+    list.innerHTML='<p style="text-align:center;color:var(--dim);padding:.6rem;font-size:.85rem">Nenhum pedido ainda.</p>';
+    return;
+  }
+  
+  console.log('📦 Total de pedidos no servidor:',all.length);
+  
+  const uo=all.filter(o=>o.userId===currentUser.email);
+  console.log('📦 Pedidos do usuário atual:',uo.length);
+  
+  if(uo.length===0){
+    list.innerHTML='<p style="text-align:center;color:var(--dim);padding:.6rem;font-size:.85rem">Nenhum pedido ainda.</p>';
+    return;
+  }
+  
+  const sorted=[...uo].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const sc={pending:'#E67E22',confirmed:'#3498DB',ready:'#2ECC71',delivered:'#9B59B6',cancelled:'#E74C3C'};
+  const sl={pending:'⏳ Pendente',confirmed:'✅ Confirmado',ready:'🍳 Pronto',delivered:'📦 Entregue',cancelled:'❌ Cancelado'};
+  let h='<div style="font-family:var(--font-pixel);font-size:.25rem;color:var(--cyan);margin-bottom:.4rem">🔄 Auto-refresh 5s</div>';
+  sorted.forEach(o=>{
+    h+=`<div style="background:rgba(0,0,0,.3);padding:.5rem;border-left:3px solid ${sc[o.status]};margin-bottom:.4rem;border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;border-left:3px solid ${sc[o.status]}">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.2rem"><span style="font-family:var(--font-pixel);font-size:.25rem;color:var(--dim)">#${o.id.toString().slice(-6)}</span><span style="font-family:var(--font-pixel);font-size:.25rem;color:${sc[o.status]}">${sl[o.status]}</span></div>
+      <div style="font-size:.85rem;color:var(--dim);margin-bottom:.2rem">${o.items.map(i=>`${i.icon} ${i.name} x${i.qty}`).join(', ')}</div>
+      <div style="display:flex;justify-content:space-between"><span style="font-family:var(--font-pixel);font-size:.3rem;color:var(--green)">R$ ${o.total.toFixed(2).replace('.',',')}</span><span style="font-family:var(--font-pixel);font-size:.2rem;color:var(--dim)">${new Date(o.date).toLocaleString('pt-BR')}</span></div>
+      ${o.status==='delivered'&&o.xpClaimed?'<div style="font-family:var(--font-pixel);font-size:.2rem;color:var(--green);margin-top:.2rem">✅ +'+(o.xpEarned||0)+' XP creditado!</div>':''}
+    </div>`;
+  });
+  list.innerHTML=h;
+  console.log('✅ Pedidos renderizados com sucesso');
+}
+
+// === ADMIN PANEL ===
+let currentAdminTab='menu';
+async function renderAdminPanel(){
+  const c=document.getElementById('admin-content');
+  c.innerHTML=`<div style="margin-bottom:.8rem">
+    <button class="admin-btn admin-btn-edit" onclick="showAdminTab('menu')" id="tab-menu" style="margin-right:.2rem">🥟 Cardápio</button>
+    <button class="admin-btn admin-btn-edit" onclick="showAdminTab('orders')" id="tab-orders" style="margin-right:.2rem">📦 Pedidos</button>
+    <button class="admin-btn admin-btn-edit" onclick="showAdminTab('users')" id="tab-users" style="margin-right:.2rem">👥 Usuários</button>
+    <button class="admin-btn admin-btn-edit" onclick="showAdminTab('info')" id="tab-info" style="margin-right:.2rem">📍 Info</button>
+    <button class="admin-btn admin-btn-edit" onclick="showAdminTab('about')" id="tab-about">📝 Sobre</button>
+  </div><div id="admin-tab-content"></div>`;
+  await showAdminTab(currentAdminTab||'menu');
+}
+async function showAdminTab(tab){
+  currentAdminTab=tab;if(tab!=='orders')stopAdminOrdersRefresh();
+  document.querySelectorAll('[id^="tab-"]').forEach(b=>{b.style.background='linear-gradient(180deg,var(--blue) 0%,#3A6BD4 100%)';b.style.color=''});
+  const a=document.getElementById('tab-'+tab);if(a){a.style.background='linear-gradient(180deg,var(--gold) 0%,var(--orange) 100%)';a.style.color='#000'}
+  const tc=document.getElementById('admin-tab-content');
+  if(tab==='menu')renderAdminMenu(tc);
+  else if(tab==='info')renderAdminInfo(tc);
+  else if(tab==='about')renderAdminAbout(tc);
+  else if(tab==='users')await renderAdminUsers(tc);
+  else if(tab==='orders'){await renderAdminOrders(tc);startAdminOrdersRefresh()}
+}
+function renderAdminMenu(c){
+  let h='<h5 style="font-family:var(--font-pixel);font-size:.35rem;color:var(--cyan);margin-bottom:.6rem">🥟 TRADICIONAIS</h5>';
+  menuData.tradicionais.forEach((item,idx)=>{h+=renderAdminItem(item,'tradicionais',idx)});
+  h+='<button class="admin-btn admin-btn-add" onclick="addMenuItem(\'tradicionais\')">+ ADICIONAR</button>';
+  h+='<h5 style="font-family:var(--font-pixel);font-size:.35rem;color:var(--cyan);margin:.8rem 0 .6rem">⭐ ESPECIAIS</h5>';
+  menuData.especiais.forEach((item,idx)=>{h+=renderAdminItem(item,'especiais',idx)});
+  h+='<button class="admin-btn admin-btn-add" onclick="addMenuItem(\'especiais\')">+ ADICIONAR</button>';
+  c.innerHTML=h;
+}
+function renderAdminItem(item,cat,idx){
+  return`<div class="admin-item"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem"><span style="font-family:var(--font-pixel);font-size:.3rem;color:var(--gold)">${item.icon} ${item.name}</span><span style="font-family:var(--font-pixel);font-size:.25rem;color:var(--green)">R$ ${item.price.toFixed(2).replace('.',',')}</span></div><div style="font-size:.8rem;color:var(--dim);margin-bottom:.3rem">${item.desc}</div><div style="display:flex;gap:.3rem"><button class="admin-btn admin-btn-edit" onclick="editMenuItem('${cat}',${idx})">✏️ EDITAR</button><button class="admin-btn admin-btn-delete" onclick="deleteMenuItem('${cat}',${idx})">🗑️ EXCLUIR</button></div></div>`;
+}
+function editMenuItem(cat,idx){
+  const item=menuData[cat][idx];
+  const m=document.createElement('div');m.className='modal-overlay active';m.style.zIndex='4000';
+  m.innerHTML=`<div class="modal-content" style="max-width:420px"><h3 class="modal-title">✏️ EDITAR</h3>
+    <div class="form-group"><label>Nome</label><input type="text" id="edit-name" value="${item.name}" class="admin-input"></div>
+    <div class="form-group"><label>Descrição</label><textarea id="edit-desc" class="admin-textarea" rows="2">${item.desc}</textarea></div>
+    <div class="form-group"><label>Preço</label><input type="number" id="edit-price" value="${item.price}" step="0.01" class="admin-input"></div>
+    <div class="form-group"><label>Emoji</label><input type="text" id="edit-icon" value="${item.icon}" class="admin-input"></div>
+    <div class="form-group"><label>Badge</label><input type="text" id="edit-badge" value="${item.badge||''}" class="admin-input" placeholder="Opcional"></div>
+    <div class="form-group"><label>XP</label><input type="number" id="edit-xp" value="${item.xp}" class="admin-input"></div>
+    <div style="display:flex;gap:.4rem;margin-top:.8rem"><button class="admin-btn admin-btn-add" onclick="saveEdit('${cat}',${idx})" style="flex:1">💾 SALVAR</button><button class="admin-btn admin-btn-delete" onclick="this.closest('.modal-overlay').remove()" style="flex:1">❌ CANCELAR</button></div></div>`;
+  document.body.appendChild(m);
+}
+function saveEdit(cat,idx){
+  const item=menuData[cat][idx];
+  item.name=document.getElementById('edit-name').value;
+  item.desc=document.getElementById('edit-desc').value;
+  item.price=parseFloat(document.getElementById('edit-price').value)||item.price;
+  item.icon=document.getElementById('edit-icon').value||'🥟';
+  item.badge=document.getElementById('edit-badge').value||null;
+  item.xp=parseInt(document.getElementById('edit-xp').value)||item.xp;
+  document.querySelector('.modal-overlay[style*="z-index: 4000"]').remove();
+  renderMenu(document.querySelector('.menu-tab.active').dataset.cat);renderAdminPanel();playPowerUp();alert('✅ Atualizado!');
+}
+function addMenuItem(cat){
+  const m=document.createElement('div');m.className='modal-overlay active';m.style.zIndex='4000';
+  m.innerHTML=`<div class="modal-content" style="max-width:420px"><h3 class="modal-title">+ ADICIONAR</h3>
+    <div class="form-group"><label>Nome</label><input type="text" id="add-name" class="admin-input" placeholder="Ex: Pastel de Carne"></div>
+    <div class="form-group"><label>Descrição</label><textarea id="add-desc" class="admin-textarea" rows="2" placeholder="Ingredientes..."></textarea></div>
+    <div class="form-group"><label>Preço</label><input type="number" id="add-price" step="0.01" class="admin-input" value="12.00"></div>
+    <div class="form-group"><label>Emoji</label><input type="text" id="add-icon" class="admin-input" value="🥟"></div>
+    <div class="form-group"><label>Badge</label><input type="text" id="add-badge" class="admin-input" placeholder="Opcional"></div>
+    <div class="form-group"><label>XP</label><input type="number" id="add-xp" class="admin-input" value="12"></div>
+    <div style="display:flex;gap:.4rem;margin-top:.8rem"><button class="admin-btn admin-btn-add" onclick="saveNew('${cat}')" style="flex:1">💾 ADICIONAR</button><button class="admin-btn admin-btn-delete" onclick="this.closest('.modal-overlay').remove()" style="flex:1">❌ CANCELAR</button></div></div>`;
+  document.body.appendChild(m);
+}
+function saveNew(cat){
+  const n=document.getElementById('add-name').value,d=document.getElementById('add-desc').value,p=parseFloat(document.getElementById('add-price').value);
+  if(!n||!d||!p){alert('⚠️ Preencha nome, descrição e preço!');return}
+  menuData[cat].push({id:Date.now(),name:n,desc:d,price:p,icon:document.getElementById('add-icon').value||'🥟',badge:document.getElementById('add-badge').value||null,xp:parseInt(document.getElementById('add-xp').value)||Math.round(p)});
+  document.querySelector('.modal-overlay[style*="z-index: 4000"]').remove();
+  renderMenu(document.querySelector('.menu-tab.active').dataset.cat);renderAdminPanel();playPowerUp();alert('✅ Adicionado!');
+}
+function deleteMenuItem(cat,idx){if(confirm('Excluir '+menuData[cat][idx].name+'?')){menuData[cat].splice(idx,1);renderMenu(document.querySelector('.menu-tab.active').dataset.cat);renderAdminPanel();playPowerUp()}}
+
+// === ADMIN ORDERS ===
+async function renderAdminOrders(c){
+  let all=await Sync.getOrders();
+  if(!all||all.length===0){
+    c.innerHTML='<p style="text-align:center;color:var(--dim);padding:1.2rem">Nenhum pedido ainda.</p>';
+    return;
+  }
+  const sorted=[...all].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const pending=all.filter(o=>o.status==='pending').length;
+  const sc={pending:'#E67E22',confirmed:'#3498DB',ready:'#2ECC71',delivered:'#9B59B6',cancelled:'#E74C3C'};
+  const sl={pending:'⏳ Pendente',confirmed:'✅ Confirmado',ready:'🍳 Pronto',delivered:'📦 Entregue',cancelled:'❌ Cancelado'};
+  let h=`<div style="padding:.6rem;background:rgba(255,215,0,.05);border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;margin-bottom:.8rem">
+    <div style="font-family:var(--font-pixel);font-size:.35rem;color:var(--gold);margin-bottom:.2rem">📊 Total: ${all.length} pedidos</div>
+    <div style="font-family:var(--font-pixel);font-size:.3rem;color:var(--dim)">Pendentes: <span style="color:${pending>0?'var(--orange)':'var(--dim)'};font-weight:bold">${pending}</span>${pending>0?' 🔔':''}</div>
+    <div style="font-family:var(--font-pixel);font-size:.2rem;color:var(--cyan);margin-top:.2rem">🔄 Auto-refresh 3s</div></div>`;
+  sorted.forEach(o=>{
+    h+=`<div class="admin-item" style="border-left:3px solid ${sc[o.status]}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem">
+        <div><div style="font-family:var(--font-pixel);font-size:.3rem;color:var(--gold)">Pedido #${o.id.toString().slice(-6)}</div><div style="font-family:var(--font-pixel);font-size:.2rem;color:var(--dim)">${new Date(o.date).toLocaleString('pt-BR')}</div></div>
+        <div style="font-family:var(--font-pixel);font-size:.25rem;color:${sc[o.status]};font-weight:bold">${sl[o.status]}</div>
+      </div>
+      <div style="font-size:.8rem;color:var(--dim);margin-bottom:.3rem"><strong>Cliente:</strong> ${o.userName}</div>
+      <div style="font-size:.75rem;color:var(--dim);margin-bottom:.4rem">${o.items.map(i=>`${i.icon} ${i.name} x${i.qty}`).join(', ')}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-family:var(--font-pixel);font-size:.35rem;color:var(--green)">R$ ${o.total.toFixed(2).replace('.',',')}</span>
+        <span style="font-family:var(--font-pixel);font-size:.2rem;color:var(--dim)">${o.payment==='pix'?'PIX':'Dinheiro'} | ${o.delivery==='entrega'?'Entrega':'Retirada'}</span>
+      </div>
+      ${!o.xpClaimed&&o.status!=='delivered'&&o.status!=='cancelled'?`<div style="font-family:var(--font-pixel);font-size:.2rem;color:var(--cyan);margin-top:.2rem">⭐ XP: +${o.xpEarned||0}</div>`:''}
+      ${o.xpClaimed?`<div style="font-family:var(--font-pixel);font-size:.2rem;color:var(--green);margin-top:.2rem">✅ XP creditado</div>`:''}
+      <div style="margin-top:.4rem;display:flex;gap:.2rem;flex-wrap:wrap">
+        ${o.status==='pending'?`<button class="admin-btn admin-btn-edit" onclick="updateOrderStatus(${o.id},'confirmed')">✅ Confirmar</button><button class="admin-btn admin-btn-delete" onclick="updateOrderStatus(${o.id},'cancelled')">❌ Cancelar</button>`:''}
+        ${o.status==='confirmed'?`<button class="admin-btn admin-btn-edit" onclick="updateOrderStatus(${o.id},'ready')">🍳 Pronto</button>`:''}
+        ${o.status==='ready'?`<button class="admin-btn admin-btn-edit" onclick="updateOrderStatus(${o.id},'delivered')">📦 Entregue</button>`:''}
+      </div></div>`;
+  });
+  c.innerHTML=h;
+}
+let adminOrdersRefreshInterval=null;
+function startAdminOrdersRefresh(){
+  if(adminOrdersRefreshInterval)return;
+  adminOrdersRefreshInterval=setInterval(async()=>{
+    if(document.getElementById('admin-panel')?.classList.contains('active')&&currentAdminTab==='orders')
+      await renderAdminOrders(document.getElementById('admin-tab-content'));
+  },3000);
+}
+function stopAdminOrdersRefresh(){if(adminOrdersRefreshInterval){clearInterval(adminOrdersRefreshInterval);adminOrdersRefreshInterval=null}}
+
+async function updateOrderStatus(orderId,newStatus){
+  // Get orders from server
+  let orders=await Sync.getOrders();
+  if(!orders)orders=[];
+  const idx=orders.findIndex(o=>o.id===orderId);if(idx<0)return;
+  
+  const updateData={status:newStatus};
+  
+  if(newStatus==='delivered'&&!orders[idx].xpClaimed&&orders[idx].userId!=='guest'){
+    const uid=orders[idx].userId,xp=orders[idx].xpEarned||0;
+    const users=JSON.parse(localStorage.getItem('pastelandia_users')||'[]');
+    const ui=users.findIndex(u=>u.email===uid);
+    if(ui>=0){users[ui].xp=(users[ui].xp||0)+xp;localStorage.setItem('pastelandia_users',JSON.stringify(users));
+      if(currentUser&&currentUser.email===uid){currentUser.xp=users[ui].xp;localStorage.setItem('pastelandia_user',JSON.stringify(currentUser));updateXPBar()}}
+    updateData.xpClaimed=true;
+  }
+  
+  // Update on server
+  const sr=await Sync.updateOrder(orderId,updateData);
+  
+  // Update local user orders cache
+  if(orders[idx].userId&&orders[idx].userId!=='guest'){
+    const uo=JSON.parse(localStorage.getItem('user_orders_'+orders[idx].userId)||'[]');const uoi=uo.findIndex(o=>o.id===orderId);
+    if(uoi>=0){uo[uoi].status=newStatus;if(updateData.xpClaimed)uo[uoi].xpClaimed=true;localStorage.setItem('user_orders_'+orders[idx].userId,JSON.stringify(uo))}
+  }
+  
+  playPowerUp();await renderAdminOrders(document.getElementById('admin-tab-content'));
+  alert(newStatus==='delivered'?'✅ Entregue! XP creditado!':'✅ Status atualizado!');
+}
+
+// === ADMIN USERS ===
+async function renderAdminUsers(c){
+  let users=await Sync.getUsers();if(!users)users=JSON.parse(localStorage.getItem('pastelandia_users')||'[]');
+  localStorage.setItem('pastelandia_users',JSON.stringify(users));
+  if(users.length===0){c.innerHTML='<p style="text-align:center;color:var(--dim);padding:1.2rem">Nenhum usuário.</p>';return}
+  const sorted=[...users].sort((a,b)=>(b.xp||0)-(a.xp||0));
+  let h=`<div style="padding:.6rem;background:rgba(255,215,0,.05);border:var(--pixel) solid;border-color:#D2691E #654321 #654321 #D2691E;margin-bottom:.8rem"><div style="font-family:var(--font-pixel);font-size:.35rem;color:var(--gold)">📊 Total: ${users.length} usuários</div></div>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.85rem">
+  <thead><tr style="background:rgba(255,215,0,.08);border-bottom:2px solid var(--gold)">
+    <th style="padding:.4rem;text-align:left;font-family:var(--font-pixel);font-size:.25rem;color:var(--gold)">Nome</th>
+    <th style="padding:.4rem;text-align:left;font-family:var(--font-pixel);font-size:.25rem;color:var(--gold)">Email</th>
+    <th style="padding:.4rem;text-align:center;font-family:var(--font-pixel);font-size:.25rem;color:var(--gold)">XP</th>
+    <th style="padding:.4rem;text-align:center;font-family:var(--font-pixel);font-size:.25rem;color:var(--gold)">Visitas</th>
+  </tr></thead><tbody>`;
+  sorted.forEach(u=>{
+    let lv='Iniciante',lc='var(--dim)';
+    if((u.xp||0)>=5000){lv='Lendário';lc='#FFD700'}else if((u.xp||0)>=2500){lv='Mestre';lc='#9B59B6'}else if((u.xp||0)>=1000){lv='Veterano';lc='#E67E22'}else if((u.xp||0)>=500){lv='Intermediário';lc='#2ECC71'}
+    h+=`<tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:.4rem">${u.name}</td><td style="padding:.4rem;font-size:.75rem;color:var(--dim)">${u.email}</td><td style="padding:.4rem;text-align:center"><span style="color:${lc};font-weight:bold">${u.xp||0}</span><div style="font-size:.65rem;color:${lc}">${lv}</div></td><td style="padding:.4rem;text-align:center;color:var(--cyan)">${u.visitCount||1}</td></tr>`;
+  });
+  h+='</tbody></table></div>';c.innerHTML=h;
+}
+
+// === ADMIN INFO ===
+function renderAdminInfo(c){
+  c.innerHTML=`<h5 style="font-family:var(--font-pixel);font-size:.35rem;color:var(--cyan);margin-bottom:.6rem">📍 CONTATO</h5>
+  <div class="admin-item"><div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.4rem"><span style="font-size:1.1rem">📱</span><div style="flex:1"><div style="font-family:var(--font-pixel);font-size:.25rem;color:var(--dim)">WhatsApp</div><input class="admin-input" id="admin-whatsapp" value="(87) 99619-5743"></div></div></div>
+  <div class="admin-item"><div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.4rem"><span style="font-size:1.1rem">📸</span><div style="flex:1"><div style="font-family:var(--font-pixel);font-size:.25rem;color:var(--dim)">Instagram</div><input class="admin-input" id="admin-instagram" value="@pastelandia_custo"></div></div></div>
+  <div class="admin-item"><div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.4rem"><span style="font-size:1.1rem">📍</span><div style="flex:1"><div style="font-family:var(--font-pixel);font-size:.25rem;color:var(--dim)">Endereço</div><input class="admin-input" id="admin-address" value="Rua Antonio Jose de Moura, 228 - Custódia/PE"></div></div></div>
+  <div class="admin-item"><div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.4rem"><span style="font-size:1.1rem">🕐</span><div style="flex:1"><div style="font-family:var(--font-pixel);font-size:.25rem;color:var(--dim)">Horário</div><input class="admin-input" id="admin-hours" value="Ter a Dom: 17h às 23h"></div></div></div>
+  <button class="admin-btn admin-btn-add" onclick="saveContactInfo()">💾 SALVAR</button>`;
+}
+function saveContactInfo(){playPowerUp();alert('✅ Salvo!')}
+
+// === ADMIN ABOUT ===
+function renderAdminAbout(c){
+  c.innerHTML=`<h5 style="font-family:var(--font-pixel);font-size:.35rem;color:var(--cyan);margin-bottom:.6rem">📝 HERO</h5>
+  <div class="admin-item"><div class="form-group"><label>Subtítulo</label><input type="text" id="hero-sub" value="Pastéis Épicos, Sabor Inesquecível!" class="admin-input"></div>
+  <div class="form-group"><label>Descrição</label><textarea id="hero-desc" class="admin-textarea" rows="2">A melhor de Custódia e região. Peça agora e ganhe XP a cada compra!</textarea></div>
+  <button class="admin-btn admin-btn-add" onclick="saveHeroText()">💾 SALVAR</button></div>`;
+}
+function saveHeroText(){
+  document.querySelector('.hero-subtitle').textContent=document.getElementById('hero-sub').value;
+  document.querySelector('.hero-desc').textContent=document.getElementById('hero-desc').value;
+  playPowerUp();alert('✅ Atualizado!');
+}
+
+// === NEW ORDERS NOTIFICATION ===
+function playOrderNotification(){
+  if(!soundEnabled)return;
+  try{
+    initAudio();
+    // Play a distinctive notification sound for new orders
+    const notes=[523.25,659.25,783.99,1046.50]; // C5, E5, G5, C6
+    notes.forEach((freq,i)=>{
+      const o=audioCtx.createOscillator();
+      const g=audioCtx.createGain();
+      o.connect(g);g.connect(audioCtx.destination);
+      o.type='sine';
+      o.frequency.setValueAtTime(freq,audioCtx.currentTime+i*0.15);
+      g.gain.setValueAtTime(0.1,audioCtx.currentTime+i*0.15);
+      g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+i*0.15+0.3);
+      o.start(audioCtx.currentTime+i*0.15);
+      o.stop(audioCtx.currentTime+i*0.15+0.3);
+    });
+  }catch(e){}
+}
+
+let lastKnownOrderCount=0;
+async function checkNewOrders(){
+  if(!currentUser||currentUser.email!==ADMIN_EMAIL){
+    return;
+  }
+  
+  let orders=await Sync.getOrders();
+  if(!orders)orders=[];
+  
+  const currentCount=orders.length;
+  const pendingCount=orders.filter(o=>o.status==='pending').length;
+  
+  console.log('🔔 checkNewOrders: atual=',currentCount,'último=',lastKnownOrderCount,'pendentes=',pendingCount);
+  
+  // Check if there are NEW orders (not just pending count change)
+  if(currentCount>lastKnownOrderCount&&lastKnownOrderCount>0){
+    console.log('🎉 NOVO PEDIDO DETECTADO!');
+    
+    // New order arrived! Play sound and show notification
+    playOrderNotification();
+    
+    const ex=document.querySelector('.order-notification');if(ex)ex.remove();
+    const n=document.createElement('div');n.className='order-notification';
+    n.style.cssText='position:fixed;top:80px;right:15px;z-index:9999;background:linear-gradient(180deg,var(--gold) 0%,var(--orange) 100%);color:#000;padding:.8rem 1.2rem;border:var(--pixel) solid;border-color:#FFE066 #B8860B #B8860B #FFE066;box-shadow:0 4px 0 #000,0 0 30px rgba(255,215,0,.5);font-family:var(--font-pixel);font-size:.4rem;cursor:pointer;animation:slideUp .4s ease-out,pulse 1s ease-in-out infinite';
+    n.innerHTML=`🔔 NOVO PEDIDO! 🥟<br><span style="font-size:.3rem">Clique para ver</span>`;
+    n.onclick=()=>{openProfileModal();setTimeout(()=>showAdminTab('orders'),300);n.remove()};
+    document.body.appendChild(n);
+    setTimeout(()=>n.remove(),10000);
+    
+    // Also try browser notification
+    if(Notification.permission==='granted'){
+      new Notification('🥟 Novo Pedido Pastelândia!',{
+        body:`${pendingCount} pedido(s) pendente(s)`,
+        icon:'🥟',
+        tag:'new-order'
+      });
+    }
+  }
+  
+  lastKnownOrderCount=currentCount;
+  localStorage.setItem('lastPendingCount',pendingCount.toString());
+}
+
+// Request notification permission
+if('Notification' in window && Notification.permission==='default'){
+  Notification.requestPermission();
+}
+
+// Check every 3 seconds for faster updates
+setInterval(checkNewOrders,3000);
+setTimeout(checkNewOrders,1000);
+
+// === TRACK VISITS ===
+function trackVisit(){
+  if(!currentUser)return;
+  const users=JSON.parse(localStorage.getItem('pastelandia_users')||'[]');
+  const idx=users.findIndex(u=>u.email===currentUser.email);
+  if(idx>=0){users[idx].lastVisit=new Date().toISOString();users[idx].visitCount=(users[idx].visitCount||0)+1;
+    currentUser.lastVisit=users[idx].lastVisit;currentUser.visitCount=users[idx].visitCount;
+    localStorage.setItem('pastelandia_users',JSON.stringify(users));localStorage.setItem('pastelandia_user',JSON.stringify(currentUser));
+    document.getElementById('loyalty-logged-info').style.display='block';
+    document.getElementById('loyalty-user-name').textContent=currentUser.name;
+    document.getElementById('loyalty-user-email').textContent=currentUser.email;updateXPBar()}
+}
+
+// === REVIEW ===
+function writeReview(){
+  const name=prompt('Seu nome:');if(!name)return;
+  const stars=prompt('Nota (1-5):');if(!stars||stars<1||stars>5)return;
+  const text=prompt('Sua avaliação:');if(!text)return;
+  const grid=document.getElementById('reviews-grid');
+  const card=document.createElement('div');card.className='review-card';
+  card.innerHTML=`<div class="review-stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</div><p class="review-text">"${text}"</p><div class="review-author">${name}</div><div class="review-xp">🆕 Novo jogador</div>`;
+  grid.prepend(card);playPowerUp();
+}
+
+// === MOBILE MENU ===
+function toggleMobile(){document.querySelector('.hamburger').classList.toggle('active');document.getElementById('mobile-menu').classList.toggle('open')}
+function closeMobile(){document.querySelector('.hamburger').classList.remove('active');document.getElementById('mobile-menu').classList.remove('open')}
+
+// === SOUND ===
+document.getElementById('sound-toggle').addEventListener('click',()=>{soundEnabled=!soundEnabled;document.getElementById('sound-toggle').textContent=soundEnabled?'🔊':'🔇'});
+
+// === CART FAB ===
+document.getElementById('cart-fab').addEventListener('click',openCart);
+
+// === SCROLL REVEAL ===
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// === COUNTERS ===
+function animateCounters(){document.querySelectorAll('[data-count]').forEach(el=>{const t=parseInt(el.dataset.count);let c=0;const s=Math.ceil(t/60);const timer=setInterval(()=>{c+=s;if(c>=t){c=t;clearInterval(timer)}el.textContent=c.toLocaleString('pt-BR')},30)})}
+
+// === INIT ===
+async function init(){
+  // Test server connection
+  const serverOk=await testServerConnection();
+  if(!serverOk){
+    console.warn('⚠️ Servidor não está respondendo. Pedidos serão salvos apenas localmente.');
+  }else{
+    console.log('✅ Servidor conectado! Sistema de pedidos funcionando.');
+  }
+  
+  // Initialize order count for admin notifications
+  if(currentUser&&currentUser.email===ADMIN_EMAIL){
+    const orders=await Sync.getOrders();
+    if(orders){
+      lastKnownOrderCount=orders.length;
+      console.log('📊 Contagem inicial de pedidos:',lastKnownOrderCount);
+    }
+  }
+  
+  renderMenu('tradicionais');
+  setTimeout(animateCounters,500);
+  trackVisit();
+}
+
+init();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
